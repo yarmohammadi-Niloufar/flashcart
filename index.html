@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>فلش‌کارت‌های نوروساینس | حافظه و سیناپس</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--violet:#7c3aed;--indigo:#4338ca;--turq:#14b8a6;--ink:#1e1b4b}
+body{margin:0;min-height:100dvh;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;color:#fff;
+background:radial-gradient(600px 400px at 15% 0%,rgba(20,184,166,.55),transparent 60%),
+radial-gradient(700px 500px at 90% 100%,rgba(124,58,237,.65),transparent 60%),
+linear-gradient(160deg,#312e81,#4f46e5 45%,#0f766e);padding:20px 16px 28px}
+.wrap{max-width:520px;margin:0 auto}
+header{text-align:center;margin:6px 0 18px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:28px;line-height:1.4;margin:12px 0 6px;font-weight:900;text-shadow:0 4px 20px rgba(0,0,0,.25)}
+.sub{opacity:.92;font-size:15px;line-height:1.9;margin:0}
+.progress{margin:20px 2px 10px;font-size:14px;font-weight:700;display:flex;justify-content:space-between}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#2dd4bf,#a78bfa);border-radius:99px;transition:.4s}
+.scene{perspective:1200px;height:min(56dvh,430px);min-height:320px;cursor:pointer;outline:none}
+.card{position:relative;width:100%;height:100%;transition:transform .75s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.scene.flipped .card{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:28px 24px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.7)}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#ecfeff)}
+.chip{background:linear-gradient(90deg,var(--violet),var(--turq));color:#fff;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:14px}
+.icon{font-size:54px;margin-bottom:10px}
+.term{font-size:32px;font-weight:900;line-height:1.5;margin:6px 0}
+.en{font-size:17px;color:#6d28d9;font-weight:700;direction:ltr}
+.front-q{font-size:22px;font-weight:800;line-height:1.7;margin-top:14px}
+.hint{margin-top:20px;font-size:14px;color:#64748b;background:#eef2ff;padding:8px 16px;border-radius:999px}
+.exp{font-size:20px;line-height:1.9;font-weight:600}
+.back .exp.long{font-size:17.5px;line-height:1.8}
+.back .key.long{font-size:14.5px;line-height:1.8}
+.key{margin-top:16px;background:#ede9fe;color:#5b21b6;border-radius:16px;padding:12px 16px;font-size:16px;line-height:1.9;font-weight:700}
+.controls{display:flex;gap:12px;margin-top:20px}
+button{flex:1;border:0;border-radius:18px;padding:16px 10px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;transition:.2s;min-height:56px}
+button:active{transform:scale(.96)}
+.prev,.next{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.flip{background:#fff;color:#4f46e5;box-shadow:0 10px 25px rgba(0,0,0,.25);flex:1.2}
+.dots{text-align:center;margin-top:16px;font-size:18px;letter-spacing:8px;opacity:.9}
+.dots span{opacity:.35}.dots span.on{opacity:1}
+.foot{text-align:center;font-size:13px;opacity:.85;margin-top:14px;line-height:1.8}
+@media(max-width:360px){.term{font-size:27px}.exp{font-size:19px}.back .exp.long{font-size:16.5px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="badge">🧠 نوروساینسِ حافظه</span>
+<h1>فلش‌کارت‌های حافظه و سیناپس</h1>
+<p class="sub">برای دیدن پاسخ، روی کارت بزنید یا لمس کنید.<br>ابتدا تلاش کنید به‌یاد بیاورید، بعد کارت را بچرخانید!</p>
+</header>
+
+<div class="progress"><span id="counter">کارت ۱ از ۱۰</span><span id="sideLabel">روی سؤال</span></div>
+<div class="bar"><i id="barFill"></i></div>
+
+<div class="scene" id="scene" tabindex="0" role="button" aria-label="چرخاندن کارت">
+ <div class="card">
+  <div class="face front">
+    <div class="chip" id="chipF">مفهوم ۱ از ۱۰</div>
+    <div class="icon" id="iconF">🔗</div>
+    <div class="term" id="termF"></div>
+    <div class="en" id="enF"></div>
+    <div class="front-q" id="qF"></div>
+    <div class="hint">👆 لمس کنید تا پاسخ بچرخد و نمایش داده شود</div>
+  </div>
+  <div class="face back">
+    <div class="chip">پاسخ</div>
+    <div class="icon" id="iconB"></div>
+    <div class="exp" id="expB"></div>
+    <div class="key" id="keyB"></div>
+    <div class="hint">👆 لمس مجدد برای بازگشت به سؤال</div>
+  </div>
+ </div>
+</div>
+
+<div class="controls">
+ <button class="prev" id="prevBtn">‹ قبلی</button>
+ <button class="flip" id="flipBtn">🔄 چرخاندن کارت</button>
+ <button class="next" id="nextBtn">بعدی ›</button>
+</div>
+<div class="dots" id="dots"></div>
+<p class="foot">نکتهٔ طلایی: با «یادآوری فعال» شروع کنید؛<br>هر بار که با تلاش یادآوری می‌کنید، اتصال قوی‌تر می‌شود.</p>
+</div>
+
+<script>
+const cards=[
+{icon:"🧠",term:"نورون‌ها",en:"Neurons",q:"مغز انسان از چه نوع سلول‌هایی ساخته شده است؟",exp:"مغز انسان از میلیاردها سلول عصبی به نام نورون ساخته شده است.",key:"سلول‌های عصبی مغز = نورون‌ها"},
+{icon:"🔗",term:"سیناپس",en:"Synapse",q:"آیا نورون‌ها مستقیماً به هم چسبیده‌اند؟ فاصله میان آن‌ها چه نام دارد؟",exp:"نورون‌ها مستقیماً به هم نچسبیده‌اند، بلکه میان آن‌ها فاصله‌های بسیار کوچکی به نام سیناپس وجود دارد.",key:"فاصله میان نورون‌ها = سیناپس"},
+{icon:"🧪",term:"عبور پیام عصبی از سیناپس",en:"",q:"پیام‌های عصبی چگونه از شکاف سیناپس عبور می‌کنند؟",exp:"پیام‌های عصبی با رها شدن مواد شیمیایی از این شکاف‌ها (سیناپس‌ها) عبور می‌کنند.",key:"رها شدن مواد شیمیایی از شکاف سیناپس"},
+{icon:"🗺️",term:"رد حافظه",en:"Engram",q:"هنگام یادگیری مطلب جدید، چه اتفاقی در مغز می‌افتد و به آن چه می‌گویند؟",exp:"الگوی خاصی از نورون‌ها با هم شلیک می‌کنند و با یکدیگر ارتباط برقرار می‌سازند. به این مسیر ارتباطی در مغز، رد حافظه (Engram) گفته می‌شود.",key:"مسیر ارتباطی نورون‌ها هنگام یادگیری = رد حافظه (Engram)"},
+{icon:"📉",term:"فعال‌سازی تک‌باره مسیر عصبی",en:"",q:"اگر مسیر ارتباطی رد حافظه فقط یک بار فعال شود، چه اتفاقی برای آن می‌افتد؟",exp:"اگر این مسیر فقط یک بار فعال شود، خیلی زود ضعیف شده و مطلب فراموش می‌شود.",key:"فعال‌سازی یک‌باره = ضعیف شدن مسیر و فراموشی"},
+{icon:"💪",term:"تقویت بلندمدت سیناپسی",en:"LTP",q:"راز ماندگاری اطلاعات در مغز چه پدیده‌ای است؟",exp:"راز ماندگاری اطلاعات، پدیده‌ای شگفت‌انگیز به نام تقویت بلندمدت سیناپسی (LTP) است.",key:"راز ماندگاری اطلاعات = تقویت بلندمدت سیناپسی (LTP)"},
+{icon:"⚡",term:"یادآوری فعال",en:"",q:"هنگام یادآوری فعال (بدون نگاه به کتاب)، سیناپس‌های مسیر عصبی چه تغییری می‌کنند؟",exp:"هر زمان که سعی می‌کنید اطلاعاتی را بدون نگاه کردن به کتاب از حافظه بازیابی کنید (یادآوری فعال)، سیناپس‌های آن مسیر عصبی قوی‌تر، قطورتر و سریع‌تر می‌شوند.",key:"یادآوری فعال = قوی‌تر، قطورتر و سریع‌تر شدن سیناپس‌ها"},
+{icon:"🛣️",term:"تشبیه تقویت مسیر عصبی",en:"",q:"در متن، تقویت مسیر عصبی در اثر بازیابی به چه چیزی تشبیه شده است؟",exp:"انگار یک راه باریک خاکی در جنگل به یک اتوبان پهن تبدیل شود!",key:"راه باریک خاکی در جنگل ← اتوبان پهن"},
+{icon:"✂️",term:"هرس سیناپسی",en:"",q:"هرس سیناپسی چیست و مغز چرا این کار را انجام می‌دهد؟",exp:"اگر از یک مسیر عصبی برای مدتی استفاده نکنید، مغز در فرآیندی به نام هرس سیناپسی، این اتصالات ضعیف را پاک می‌کند تا انرژی ذخیره کند؛ این پدیده دقیقاً همان چیزی است که ما به آن فراموشی می‌گوییم.",key:"هرس سیناپسی = پاک شدن اتصالات ضعیف برای ذخیره انرژی = فراموشی"},
+{icon:"🎯",term:"رمز یادگیری پایدار",en:"",q:"بر اساس متن، رمز یادگیری پایدار در چیست؟",exp:"رمز یادگیری پایدار در مرورهای مکررِ متنی نیست، بلکه در به چالش کشیدن مغز برای یادآوری دوباره اطلاعات است.",key:"یادگیری پایدار = به چالش کشیدن مغز برای یادآوری دوباره اطلاعات"}
+];
+let i=0, flipped=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const c=cards[i];
+ $("iconF").textContent=c.icon; $("iconB").textContent=c.icon;
+ $("termF").textContent=c.term; $("enF").textContent=c.en;
+ $("qF").textContent=c.q; $("expB").textContent=c.exp; $("keyB").textContent=c.key;
+ $("expB").classList.toggle("long",c.exp.length>120); $("keyB").classList.toggle("long",c.key.length>60);
+ $("chipF").textContent="مفهوم "+(i+1)+" از "+cards.length;
+ $("counter").textContent="کارت "+(i+1)+" از "+cards.length;
+ $("barFill").style.width=((i+1)/cards.length*100)+"%";
+ $("scene").classList.toggle("flipped",flipped);
+ $("flipBtn").textContent=flipped?"🔄 مشاهدهٔ سؤال":"🔄 چرخاندن کارت";
+ $("sideLabel").textContent=flipped?"روی پاسخ":"روی سؤال";
+ $("dots").innerHTML=cards.map((_,k)=>`<span class="${k===i?'on':''}">●</span>`).join("");
+}
+function go(d){i=(i+d+cards.length)%cards.length;flipped=false;render();}
+$("scene").addEventListener("click",()=>{flipped=!flipped;render();});
+$("flipBtn").addEventListener("click",e=>{e.stopPropagation();flipped=!flipped;render();});
+$("nextBtn").addEventListener("click",()=>go(1));
+$("prevBtn").addEventListener("click",()=>go(-1));
+$("scene").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flipped=!flipped;render();}});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(1);if(e.key==="ArrowRight")go(-1);});
+let sx=0;
+document.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+document.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(dx<0?1:-1);},{passive:true});
+render();
+</script>
+</body>
+</html>
